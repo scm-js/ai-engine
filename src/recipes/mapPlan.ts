@@ -14,7 +14,7 @@ import { parseJson, type Recipe } from "./types.js";
 const TerrainVocab = z.object({ id: z.number().int(), name: z.string().min(1).max(64), height: z.union([z.literal(0), z.literal(1), z.literal(2)]), buildable: z.boolean() });
 const Image = z.object({ mediaType: z.enum(["image/png", "image/jpeg", "image/webp"]), data: z.string().min(1) });
 
-export const MapPlanInputSchema: z.ZodType<MapPlanInput, z.ZodTypeDef, unknown> = z.object({
+export const MapPlanInputSchema: z.ZodType<MapPlanInput, unknown> = z.object({
   // A scenario's layout prompt is the design's brief plus every named location: 4–6k characters is normal.
   prompt: z.string().min(1).max(MAP_PLAN_PROMPT_MAX),
   width: z.number().int().min(16).max(256),
@@ -34,7 +34,7 @@ export const MapPlanInputSchema: z.ZodType<MapPlanInput, z.ZodTypeDef, unknown> 
     findings: z.array(z.string().max(500)).max(200),
     image: Image.optional(),
   }).optional(),
-}).strict() as unknown as z.ZodType<MapPlanInput, z.ZodTypeDef, unknown>;
+}).strict() as unknown as z.ZodType<MapPlanInput, unknown>;
 
 export const MAP_PLAN_SYSTEM = `You design StarCraft: Brood War maps for a map editor. The editor asks you for a *plan* — a layout in a small language, taught in the block after this one — and renders it itself with the game's real tiles, cliffs and shores, so you never place tiles. Answer with one JSON object in the schema you were given, nothing else.
 

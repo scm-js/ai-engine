@@ -2,7 +2,7 @@
 import { z } from "zod";
 import type { MapFacts } from "../protocol.js";
 
-export const MapFactsSchema: z.ZodType<MapFacts, z.ZodTypeDef, unknown> = z.object({
+export const MapFactsSchema: z.ZodType<MapFacts, unknown> = z.object({
   name: z.string().max(200),
   description: z.string().max(4000),
   width: z.number().int().min(1).max(256),

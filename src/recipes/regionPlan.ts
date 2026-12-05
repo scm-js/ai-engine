@@ -28,7 +28,7 @@ export const RegionPlanInputSchema = z.object({
     originY: z.number().int(),
   }),
   image: Image.optional(),
-}).strict().refine((v) => v.rect.x1 > v.rect.x0 && v.rect.y1 > v.rect.y0 && v.rect.x1 <= v.width && v.rect.y1 <= v.height, "rect must lie inside the map") as unknown as z.ZodType<RegionPlanInput, z.ZodTypeDef, unknown>;
+}).strict().refine((v) => v.rect.x1 > v.rect.x0 && v.rect.y1 > v.rect.y0 && v.rect.x1 <= v.width && v.rect.y1 <= v.height, "rect must lie inside the map") as unknown as z.ZodType<RegionPlanInput, unknown>;
 
 export const REGION_PLAN_SYSTEM = `You redesign one area of a StarCraft: Brood War map for a map editor. The editor sends the area (and a margin around it) as it is now, in a small layout language, and asks for a new layout of the area in the same language; it renders the result itself with the game's real tiles, so you never place tiles. Answer with one JSON object in the schema you were given, nothing else.
 

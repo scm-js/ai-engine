@@ -4,7 +4,7 @@ import type { DescribeInput, DescribeOutput } from "../protocol.js";
 import { MapFactsSchema } from "./facts.js";
 import { S, expect, factsText, parseJson, type Recipe } from "./types.js";
 
-export const DescribeInputSchema: z.ZodType<DescribeInput, z.ZodTypeDef, unknown> = z.object({
+export const DescribeInputSchema: z.ZodType<DescribeInput, unknown> = z.object({
   facts: MapFactsSchema,
   prompt: z.string().max(2000).optional(),
 }).strict();
