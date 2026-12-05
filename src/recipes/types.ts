@@ -26,7 +26,7 @@ export interface Recipe<N extends RecipeName = RecipeName> {
   name: N;
   /** `text` streams its deltas to the client; `json` answers whole; `agent` streams its text and its tool-call starts and is parsed as blocks. */
   kind: "json" | "text" | "agent";
-  input: z.ZodType<RecipeInputs[N], z.ZodTypeDef, unknown>;
+  input: z.ZodType<RecipeInputs[N], unknown>;
   system: string;
   build(input: RecipeInputs[N], ctx: BuildContext): Built;
   parse(result: ClaudeResult, input: RecipeInputs[N], ctx: BuildContext): RecipeOutputs[N];
@@ -55,7 +55,7 @@ export function parseJson(text: string): unknown {
 }
 
 /** Validate a parsed answer with a zod schema, turning issues into a repair list. */
-export function expect<T>(schema: z.ZodType<T, z.ZodTypeDef, unknown>, value: unknown): T {
+export function expect<T>(schema: z.ZodType<T, unknown>, value: unknown): T {
   const r = schema.safeParse(value);
   if (r.success) return r.data;
   throw new RecipeOutputError(r.error.issues.slice(0, 20).map((i) => `${i.path.join(".") || "(root)"}: ${i.message}`));

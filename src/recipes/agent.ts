@@ -32,7 +32,7 @@ const ContentSchema: z.ZodType<AgentContent> = z.discriminatedUnion("type", [
 /** The blocks a message may carry: a round's tool results, and the map-state block the plugin keeps after them. */
 const MAX_BLOCKS = 65;
 
-export const AgentInputSchema: z.ZodType<AgentInput, z.ZodTypeDef, unknown> = z.object({
+export const AgentInputSchema: z.ZodType<AgentInput, unknown> = z.object({
   messages: z.array(z.object({ role: z.enum(["user", "assistant"]), content: z.array(ContentSchema).min(1).max(MAX_BLOCKS) })).min(1).max(400),
   tools: z.array(z.object({ name: z.string().regex(TOOL_NAME), description: z.string().max(4000), inputSchema: z.record(z.string(), z.unknown()) })).max(128),
   facts: MapFactsSchema,

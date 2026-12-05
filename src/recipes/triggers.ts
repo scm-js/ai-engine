@@ -10,7 +10,7 @@ import type { BetaMessageParam } from "../claude.js";
 import type { TriggersInput, TriggersOutput } from "../protocol.js";
 import { S, expect, parseJson, type Recipe } from "./types.js";
 
-export const TriggersInputSchema: z.ZodType<TriggersInput, z.ZodTypeDef, unknown> = z.object({
+export const TriggersInputSchema: z.ZodType<TriggersInput, unknown> = z.object({
   prompt: z.string().min(1).max(8000),
   declarations: z.string().min(1).max(600_000),
   script: z.string().max(200_000).optional(),

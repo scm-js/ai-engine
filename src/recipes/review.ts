@@ -5,7 +5,7 @@ import type { ReviewInput, ReviewOutput } from "../protocol.js";
 import { ImageSchema, MapFactsSchema } from "./facts.js";
 import { S, expect, factsText, parseJson, type Recipe } from "./types.js";
 
-export const ReviewInputSchema: z.ZodType<ReviewInput, z.ZodTypeDef, unknown> = z.object({
+export const ReviewInputSchema: z.ZodType<ReviewInput, unknown> = z.object({
   facts: MapFactsSchema,
   image: ImageSchema,
   issues: z.array(z.string().max(500)).max(500),

@@ -3,7 +3,7 @@ import { z } from "zod";
 import type { StringsInput, StringsOutput } from "../protocol.js";
 import { S, expect, parseJson, RecipeOutputError, type Recipe } from "./types.js";
 
-export const StringsInputSchema: z.ZodType<StringsInput, z.ZodTypeDef, unknown> = z.object({
+export const StringsInputSchema: z.ZodType<StringsInput, unknown> = z.object({
   instruction: z.string().min(1).max(2000),
   strings: z.array(z.object({
     index: z.number().int().min(1),

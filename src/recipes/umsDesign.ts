@@ -19,7 +19,7 @@ import { RecipeOutputError, S, expect, parseJson, type Recipe } from "./types.js
 
 const TerrainVocab = z.object({ id: z.number().int(), name: z.string().min(1).max(64), height: z.union([z.literal(0), z.literal(1), z.literal(2)]), buildable: z.boolean() });
 
-export const UmsDesignInputSchema: z.ZodType<UmsDesignInput, z.ZodTypeDef, unknown> = z.object({
+export const UmsDesignInputSchema: z.ZodType<UmsDesignInput, unknown> = z.object({
   prompt: z.string().min(1).max(6000),
   width: z.number().int().min(16).max(256),
   height: z.number().int().min(16).max(256),

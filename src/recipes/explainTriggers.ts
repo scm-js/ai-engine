@@ -6,7 +6,7 @@ import { z } from "zod";
 import type { ExplainTriggersInput } from "../protocol.js";
 import type { Recipe } from "./types.js";
 
-export const ExplainTriggersInputSchema: z.ZodType<ExplainTriggersInput, z.ZodTypeDef, unknown> = z.object({
+export const ExplainTriggersInputSchema: z.ZodType<ExplainTriggersInput, unknown> = z.object({
   text: z.string().min(1).max(300_000),
   question: z.string().max(2000).optional(),
   briefing: z.boolean().optional(),

@@ -63,7 +63,7 @@ export function interestsFor(seed: number): { caster: string; analyst: string } 
 export const onScreen = (m: CastInput["moments"][number]) => m.seconds ?? (m.to - m.from) / (m.speed ?? 1);
 
 const Fact = z.string().max(400);
-export const CastInputSchema: z.ZodType<CastInput, z.ZodTypeDef, unknown> = z.object({
+export const CastInputSchema: z.ZodType<CastInput, unknown> = z.object({
   options: z.object({ format: z.enum(["game", "highlights"]), banter: z.enum(["off", "light", "lots"]) }).strict().optional(),
   seed: z.number().int().nonnegative().optional(),
   game: z.object({
